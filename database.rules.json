@@ -1,0 +1,7 @@
+{"rules":{"room":{"$r":{".read":"auth!=null",
+".write":"auth.token.email=='ilhamdanialsaputraa@gmail.com'",
+"players":{"$u":{".write":"auth.uid===$u"}},
+"votes":{"$ri":{"$u":{".write":"auth.uid===$u"}}},
+"hinge":{"$u":{".write":"auth.uid===$u"}},
+"refleksi":{"$u":{".write":"auth.uid===$u"}},
+"lobi":{"$ri":{"$id":{".write":"auth!=null&&!data.exists()",".validate":"newData.child('text').isString()&&newData.child('text').val().length<=140"}}}}}}}
