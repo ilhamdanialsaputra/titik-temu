@@ -28,9 +28,19 @@ input{cursor:text;width:100%;margin:.4em 0 1em}
 .tb{width:100%;border-collapse:collapse;font-size:.9em;margin:8px 0}
 .tb td{border-top:1px solid var(--g);padding:6px 8px 6px 0;vertical-align:top}
 .ph{border:1px dashed currentColor;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:.8em;opacity:.7;aspect-ratio:4/3;word-break:break-all}
-.sl{position:absolute;inset:0;padding:6cqw 8cqw;display:flex;flex-direction:column;justify-content:center;font-size:2.1cqw;line-height:1.5}
-.sl.c2{flex-direction:row;align-items:center;gap:5cqw}
-.sl.c2>div:first-child{flex:1.5}.sl.c2>div:last-child{flex:1}
+.sl{position:absolute;inset:0;padding:5cqw 8cqw 4cqw;display:flex;flex-direction:column;font-size:1.9cqw;line-height:1.45}
+.sl.cv{flex-direction:row;align-items:center;gap:5cqw;padding:6cqw 8cqw}
+.sl.cv>div:first-child{flex:1.5}.sl.cv>div:last-child{flex:1}
+.hd{height:9.8cqw;flex:none}
+.bd{flex:1;min-height:0;display:flex;gap:5cqw;align-items:flex-start;padding-top:1cqw}
+.bd>div:first-child{flex:1.5;min-width:0}
+.bd>div:last-child:not(:first-child){flex:1;align-self:center;min-width:0}
+.bd>div:only-child{max-width:80cqw}
+.sl .ru{width:6cqw;margin:1.3cqw 0 0;border-top-width:.22cqw}
+.sl.cv .ru{margin:2cqw 0}
+.bd .q:first-child{margin-top:0}
+.bd .q{margin-bottom:1.2cqw}
+.sj:first-child{margin-top:0}
 .sl h2{font-size:4.4cqw;line-height:1.15}
 .sl h2 small{display:block;font-size:.5em;opacity:.7}
 .sl h3{font-size:3cqw;margin-bottom:1cqw}
@@ -40,12 +50,12 @@ input{cursor:text;width:100%;margin:.4em 0 1em}
 .sub{font-size:2.6cqw}
 .q{font-family:Georgia,serif;font-size:3.2cqw;line-height:1.35;margin-top:2cqw}
 .bx{border:1px solid var(--t);padding:2cqw}.cols{display:flex;gap:3cqw}.cols>div{flex:1}
-.im img{width:100%;max-height:30cqw;object-fit:contain;display:block}
-.im img.ft{width:auto;max-width:100%;max-height:36cqw;margin:0 auto;border:.3cqw solid var(--g)}
+.im img{width:100%;max-height:28cqw;object-fit:contain;display:block}
+.im img.ft{width:auto;max-width:100%;max-height:30cqw;margin:0 auto;border:.3cqw solid var(--g)}
 .sl .ph{font-size:1.5cqw}
 .v{background:var(--m);color:#fff}
 .v .k{color:#fff}.v .ru{border-color:#fff}
-.v .im img{max-height:34cqw;background:#fff;padding:1cqw}
+.v .im img{max-height:28cqw;background:#fff;padding:1cqw}
 .opt{border:1px solid #fff;padding:1.2cqw 1.6cqw;margin:1cqw 0}.opt span{display:block;font-size:1.8cqw;opacity:.9}
 .v .rb .bar{background:#fff}.v .sj{border-color:#fff}
 .big{font:7cqw Georgia,serif}
@@ -114,8 +124,8 @@ body.shut #dock{transform:translate(-50%,calc(100% + 26px))!important;visibility
 .hl{border-left:.5cqw solid var(--m);padding-left:1.4cqw;margin-top:1.8cqw;font-weight:600;line-height:1.4}
 .v .hl{border-color:#fff}
 .sl ul+.cols{margin-top:1.8cqw}
-.sl.dn{font-size:1.9cqw;line-height:1.42}.sl.dn li{margin:.35cqw 0}.sl.dn h2{font-size:4cqw}
-.sl.dn .tb{font-size:.85em}
+.sl .k{margin-bottom:.4cqw}
+.sl.lg .bd{font-size:2.4cqw}.sl.lg .bd .nt{font-size:1.8cqw}.sl.lg .bd .q{font-size:3.6cqw}
 .off{background:var(--m);color:#fff;text-align:center;font-size:13px;padding:6px 10px}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script type="module">
@@ -125,8 +135,7 @@ import{getDatabase,ref,onValue,set,update}from'https://www.gstatic.com/firebasej
 /* ===== KONFIGURASI FIREBASE: ganti semua nilai ISI_... dengan milikmu (Project settings > Your apps > Web app) ===== */
 const CFG={apiKey:'AIzaSyBvuChaKK78VUncD3fO1dJl-YwSIaUWQ8w',authDomain:'titik-temu-14a52.firebaseapp.com',databaseURL:'https://titik-temu-14a52-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'titik-temu-14a52',appId:'1:496454329110:web:30fa26cc825d6de4bfa637'};
 const SETUP=Object.values(CFG).some(v=>/ISI_/.test(v));
-const KODE='XI-1945',N=19,$=s=>document.querySelector(s),app=$('#app'),
-DC='Simulasi peran anggota sidang 1945, bukan cerminan keyakinan pribadi.';
+const KODE='XI-1945',N=19,$=s=>document.querySelector(s),app=$('#app');
 const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
 let fa,auth,fdb;if(!SETUP){fa=initializeApp(CFG);auth=getAuth(fa);fdb=getDatabase(fa)}
 let S={},loaded=false,user=null,authReady=false,online=true,authErr='',dbErr='',tt,R,SEG,BAD,cpo=0;
@@ -173,40 +182,40 @@ const fin=(s,n)=>{const g=s.seg[n],c=cnt(s,n);return`<div class=sj><p><b>Hasil f
 const sum=s=>`<table class=tb>${[1,2,3].map(n=>{const d=st(s,n)==3,g=s.seg?.[n];return`<tr><td>Segmen ${n}</td><td>${d?`Kelas: ${g.fin} (${Q[n][g.fin][0]})`:'—'}</td><td>${d?'Sejarah: '+Q[n].sj:'—'}</td></tr>`}).join('')}</table>`;
 const endHTML=s=>{const k=ending(s);return`<div class=sj><h3>${k?END[k][0]:'Rangkuman Sidang'}</h3><p>${k?END[k][1]:'Ending tampil setelah Segmen 2 dan 3 disubmit.'}</p>${sum(s)}</div>`};
 /* ===== Slide ===== */
-const H=(k,t,b,x,c)=>`<div class="sl${x?' c2':''} ${c||''}"><div>${k?`<p class=k>${k}</p>`:''}<h2>${t}</h2><i class=ru></i>${b}</div>${x?`<div>${x}</div>`:''}</div>`;
+const H=(k,t,b,x,c)=>`<div class="sl ${c||''}"><div class=hd><p class=k>${k||'&nbsp;'}</p><h2>${t}</h2><i class=ru></i></div><div class=bd><div>${b}</div>${x?`<div>${x}</div>`:''}</div></div>`;
 const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const im=f=>`<div class=im><img src="img/${f}"${f.endsWith(".jpg")?" class=ft":""} alt="" onerror="ph(this)"></div>`;
 const V=n=>{const s=db.read(),t=st(s,n),c=cnt(s,n),lk=base()+`?seg=${n}&kode=${KODE}`;
  const o=k=>`<div class=opt><b>${k} · ${Q[n][k][0]}</b><span>${Q[n][k][1]}</span></div>`;
  const r=t<2?`<div class=im><img src="qr/seg${n}.png" data-t="${lk}" onerror="ph(this)"></div><p style="margin-top:1.5cqw">${t?`<span class=big>${c.t}</span> suara masuk`:'Menunggu guru membuka voting.'}</p><p class=nt>Gagal scan? Buka Login Siswa, kode: ${KODE}</p>`:t==2?bars(s,n)+'<p class=q>Ada yang keberatan?</p><p class=nt>Di HP: Tetap atau Ganti Suara. Ganti suara hanya 1 kali.</p>':fin(s,n);
- return`<div class="sl v c2"><div><p class=k>Voting Segmen ${n}</p><h2>${Q[n].q}</h2><i class=ru></i>${Q[n].pre?`<p>${Q[n].pre}</p>`:''}${o('A')}${o('B')}<p style="font-size:1.6cqw;font-style:italic;opacity:.85">${DC}</p></div><div>${r}</div></div>`};
+ return`<div class="sl v"><div class=hd><p class=k>Voting Segmen ${n}</p><h2>${Q[n].q}</h2><i class=ru></i></div><div class=bd><div>${Q[n].pre?`<p style="margin-bottom:1cqw">${Q[n].pre}</p>`:''}${o('A')}${o('B')}</div><div>${r}</div></div></div>`};
 const REF={AB:'Bagi yang menggeser pilihan di Segmen 3: apa pertimbangan utamanya? Ancaman perpecahan, atau memang sudah melihat ke arah sana?',AA:'Bagaimana kelas ini membujuk Indonesia Timur agar tidak memisahkan diri?',B:'Konflik apa yang berhasil dicegah? Dinamika politik apa yang mungkin hilang tanpa kompromi besar 1945?'};
 const nt=t=>`<p class=nt>${t}</p>`,hl=t=>`<p class=hl>${t}</p>`;
 const SL=[
-()=>H('Sejarah Indonesia · Kelas XI','Mencari Titik Temu','<p class=sub>Perdebatan Dasar Negara dalam Sidang BPUPKI &amp; PPKI</p><p style="margin-top:3cqw">Ilham Danial Saputra</p>'+nt('Simulasi sidang kelas · 3 sesi voting · pilihanmu menentukan ending'),im('gedung.svg'),'cv'),
+()=>`<div class="sl cv"><div><p class=k>Sejarah Indonesia · Kelas XI</p><h2>Mencari Titik Temu</h2><i class=ru></i><p class=sub>Perdebatan Dasar Negara dalam Sidang BPUPKI &amp; PPKI</p><p style="margin-top:3cqw">Ilham Danial Saputra</p></div><div>${im('gedung.svg')}</div></div>`,
 ()=>H('','Bayangkan Kamu di Ruangan Itu',ul(['Tahun 1945, Perang Dunia II masih berkecamuk','Negara baru akan berdiri, waktu sangat mepet','Penduduk beragam: suku, bahasa, agama, dan ada kelompok mayoritas','Aturan dasar apa yang paling adil dan bisa diterima semua warga?'])+hl('Simpan jawabanmu dulu. Nanti kita adu dengan keputusan sejarah.'),im('timbangan.svg')),
-()=>H('','BPUPKI <small>Dokuritsu Junbi Cosakai</small>',ul(['Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia','Dibentuk pemerintah pendudukan Jepang (diumumkan 29 April 1945), karena Jepang makin terdesak Sekutu','Ketua: dr. Radjiman Wedyodiningrat, tokoh senior, mantan ketua Boedi Oetomo','Sidang I, 29 Mei – 1 Juni 1945: dasar negara (fokus kita)','Sidang II, 10–17 Juli 1945: UUD dan wilayah'])+nt('Dokuritsu = kemerdekaan · Junbi = persiapan · Cosakai = badan penyelidik'),im('radjiman.jpg'),'dn'),
+()=>H('Dokuritsu Junbi Cosakai','BPUPKI',ul(['Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia','Dibentuk pemerintah pendudukan Jepang (diumumkan 29 April 1945), karena Jepang makin terdesak Sekutu','Ketua: dr. Radjiman Wedyodiningrat, tokoh senior, mantan ketua Boedi Oetomo','Sidang I, 29 Mei – 1 Juni 1945: dasar negara (fokus kita)','Sidang II, 10–17 Juli 1945: UUD dan wilayah'])+nt('Dokuritsu = kemerdekaan · Junbi = persiapan · Cosakai = badan penyelidik'),im('radjiman.jpg'),'dn'),
 ()=>H('','Dua Arus Pemikiran','<div class=cols><div class=bx style="font-size:1.8cqw"><h3>Kebangsaan</h3>'+ul(['Negara berdiri netral di atas semua golongan','Fondasinya persatuan','Khawatir: dasar yang condong ke satu identitas membuat golongan lain merasa warga pinggiran','Tokoh: Soekarno, Soepomo'])+'</div><div class=bx style="font-size:1.8cqw"><h3>Islam</h3>'+ul(['Mayoritas penduduk Muslim, dan umat Islam ikut menggerakkan perjuangan','Agama sebagai sistem nilai, dasar hukum negara','Dasar negara berlandaskan syariat','Tokoh: Ki Bagus Hadikusumo, Abdul Kahar Muzakkir'])+'</div></div>'+nt('Dua-duanya punya argumen kuat dan merasa memperjuangkan yang terbaik untuk Indonesia. Karena itu sidangnya alot.')),
-()=>H('','1 Juni 1945: Jalan Tengah','<ol><li>Kebangsaan</li><li>Internasionalisme</li><li>Mufakat/Demokrasi</li><li>Kesejahteraan Sosial</li><li>Ketuhanan</li></ol><p class=q>“Semua buat semua”</p>'+nt('Bisa diperas menjadi tiga, lalu satu: gotong royong. Nama “Pancasila” datang dari saran seorang ahli bahasa.')+hl('Disambut meriah, tapi baru diusulkan, belum diputuskan.'),im('soekarno.jpg'),'dn'),
+()=>H('','1 Juni 1945: Jalan Tengah','<ol><li>Kebangsaan</li><li>Internasionalisme</li><li>Mufakat/Demokrasi</li><li>Kesejahteraan Sosial</li><li>Ketuhanan</li></ol><p class=q>“Semua buat semua”</p>'+nt('Bisa diperas menjadi tiga, lalu satu: gotong royong. Nama “Pancasila” datang dari saran seorang ahli bahasa.')+hl('Status: baru usulan. Keputusan final belum diketok.'),im('soekarno.jpg'),'dn'),
 ()=>V(1),
 ()=>{const d=st(db.read(),2)==3;return H('','22 Juni 1945: Piagam Jakarta',ul(['Sidang I bubar tanpa keputusan final, maka dibentuk tim perumus kecil','Panitia Sembilan, ketua Ir. Soekarno','Tugas: merumuskan kompromi kubu kebangsaan dan kubu Islam'])+'<div class=cols><div class=bx style="font-size:1.7cqw"><h3>Kubu kebangsaan</h3><p>Soekarno, Hatta, Muhammad Yamin, Achmad Soebardjo, A.A. Maramis</p></div><div class=bx style="font-size:1.7cqw"><h3>Kubu Islam</h3><p>Agus Salim, Wahid Hasyim, Abikoesno Tjokrosoejoso, Abdul Kahar Muzakkir</p></div></div>'+(d?'<p class=q style="font-size:2.4cqw">“Ketuhanan, dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya.”</p>':'<p class=dc style="font-size:1.8cqw">Rumusan sila pertama dibuka setelah Segmen 2 disubmit.</p>'),null,'dn')},
 ()=>V(2),
-()=>H('','Piagam Jakarta','<p class=q>“Ketuhanan, dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya.”</p>'+ul(['Disepakati Panitia Sembilan, 22 Juni 1945','Tujuh kata kunci: <b>dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya</b>','Tujuh kata inilah yang jadi sumber krisis politik pasca proklamasi'])+hl('Tandai: nasib tujuh kata ini akan kalian tentukan sebentar lagi.'),im('naskah.svg'),'dn'),
-()=>H('','Agustus 1945',ul(['7 Agustus: BPUPKI diganti PPKI (ketua Soekarno, wakil Hatta)','Jepang menyerah tanpa syarat kepada Sekutu, terjadi kekosongan kekuasaan','17 Agustus: Proklamasi Kemerdekaan'])+hl('Merdeka secara politik, tapi belum punya UUD dan dasar negara yang disahkan. PR mendesak.'),im('proklamasi.jpg'),'dn'),
-()=>H('','Sidang PPKI 18 Agustus',ul(['Agenda 1: mengesahkan UUD 1945 sebagai konstitusi','Agenda 2: memilih presiden dan wakil presiden','Hasil: Soekarno Presiden, Hatta Wakil Presiden, terpilih secara aklamasi'])+hl('Tampak mulus. Padahal beberapa jam sebelum sidang, ada manuver mendadak yang hampir memecah negara yang baru berumur sehari.')),
+()=>H('','Piagam Jakarta','<p class=q style="font-size:2.7cqw;margin-bottom:1.4cqw">“Ketuhanan, dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya.”</p>'+ul(['Disepakati Panitia Sembilan, 22 Juni 1945','Tujuh kata kunci: <b>dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya</b>','Tujuh kata inilah yang jadi sumber krisis politik pasca proklamasi'])+hl('Tandai: nasib tujuh kata ini akan kalian tentukan sebentar lagi.'),im('naskah.svg'),'dn'),
+()=>H('','Agustus 1945',ul(['7 Agustus: BPUPKI diganti PPKI (ketua Soekarno, wakil Hatta)','Jepang menyerah tanpa syarat kepada Sekutu, terjadi kekosongan kekuasaan','17 Agustus: Proklamasi Kemerdekaan'])+hl('Sudah merdeka secara politik. UUD dan dasar negara yang sah masih menjadi PR mendesak.'),im('proklamasi.jpg'),'dn'),
+()=>H('','Sidang PPKI 18 Agustus',ul(['Agenda 1: mengesahkan UUD 1945 sebagai konstitusi','Agenda 2: memilih presiden dan wakil presiden','Hasil: Soekarno Presiden, Hatta Wakil Presiden, terpilih secara aklamasi'])+hl('Tampak mulus. Padahal beberapa jam sebelum sidang, ada manuver mendadak yang hampir memecah negara yang baru berumur sehari.'),null,'lg'),
 ()=>H('','Kabar dari Indonesia Timur',ul(['Sore 17 Agustus: utusan perwira Angkatan Laut Jepang (Kaigun) menemui Hatta (menurut memoar Hatta)','Keberatan serius atas tujuh kata, atas nama perwakilan Indonesia Timur (mayoritas non-Muslim)','Ancaman: jika tetap dimasukkan, Indonesia Timur memilih tidak bergabung dengan Republik','Dilema: dipertahankan, wilayah lepas. Dihapus sepihak, tokoh Islam merasa dikhianati','Sidang PPKI dimulai besok pagi'])+nt('Sumber utama: kesaksian Hatta. Detail kronologinya masih didiskusikan sejarawan.'),im('hatta.jpg'),'dn'),
 ()=>V(3),
-()=>{const r=db.read().rev?.r14;return H('Diskusi lisan','Mengapa Tujuh Kata Dihapus?',r?'<p class=q data-a=rev data-x=r14 style="cursor:pointer">Wakil Indonesia Timur merasa menjadi warga kelas dua dan memilih berada di luar Republik.</p>'+ul(['Garis bawahi: “warga kelas dua”','Penolakan bukan sentimen anti-Islam, tapi soal kesetaraan hak warga negara di mata hukum dasar','Fokus pagi itu: bagaimana semua wilayah tetap mau bergabung dalam satu negara']):'<p>Menurut kalian, kenapa tujuh kata itu akhirnya disepakati dihapus?</p>'+nt('Silakan beri pendapat. Penjelasan dibuka setelah diskusi.')+'<p><button class=p data-a=rev data-x=r14 style="font-size:1.8cqw">Buka Penjelasan</button></p>')},
-()=>H('','Demi Keutuhan Republik',ul(['Pagi 18 Agustus, sebelum sidang: Hatta melobi tokoh Islam, terutama Ki Bagus Hadikusumo','Lobi singkat, sekitar 15 menit','Disepakati: tujuh kata dihapus, diganti “Ketuhanan Yang Maha Esa”','Sejalan dengan prinsip tauhid dalam Islam, sekaligus menyelamatkan persatuan'])+hl('Mengalah di sini adalah jiwa besar kenegarawanan, bukan kekalahan politik.'),im('kibagus.jpg'),'dn'),
-()=>{const s=db.read(),k=ending(s);return H('Ending Sidang Kelas',k?END[k][0]:'Rangkuman Sidang',`<p>${k?END[k][1]:'Ending tampil setelah Segmen 2 dan 3 disubmit.'}</p>${sum(s)}`+(k?hl('Diskusi: '+REF[k]):'')+nt('Bukan soal menang atau kalah: membandingkan keputusan kelas dengan keputusan 1945.'),null,'dn')},
-()=>{const r=db.read().rev||{};return H('Klik untuk membuka jawaban','Kuis Cepat','<ol>'+[['Ketua BPUPKI?','dr. Radjiman Wedyodiningrat'],['Tanggal Soekarno menawarkan lima sila?','1 Juni 1945'],['Panitia perumus Piagam Jakarta?','Panitia Sembilan']].map((x,i)=>`<li data-a=rev data-x=q${i} style="cursor:pointer">${x[0]} <b style="color:var(--m)">${r['q'+i]?x[1]:'…'}</b></li>`).join('')+'</ol>')},
-()=>H('','Penutup','<p class=q>“Dasar negara kita tidak lahir dari kemenangan satu golongan, melainkan dari kedewasaan untuk berkompromi.”</p>'+ul(['Dua arus pemikiran sama-sama kuat, tidak ada yang menang mutlak','Masing-masing melepas ego sektoral demi Indonesia yang utuh','Kompromi 1945: dari Piagam Jakarta menjadi “Ketuhanan Yang Maha Esa”'])),
+()=>{const r=db.read().rev?.r14;return H('Diskusi lisan','Mengapa Tujuh Kata Dihapus?',(r?'<p class=q data-a=rev data-x=r14 style="cursor:pointer">Wakil Indonesia Timur merasa menjadi warga kelas dua dan memilih berada di luar Republik.</p>'+ul(['Garis bawahi: “warga kelas dua”','Penolakan berpangkal pada kesetaraan hak warga negara di mata hukum dasar','Fokus pagi itu: bagaimana semua wilayah tetap mau bergabung dalam satu negara']):'<p>Menurut kalian, kenapa tujuh kata itu akhirnya disepakati dihapus?</p>'+nt('Silakan beri pendapat. Penjelasan dibuka setelah diskusi.')+'<p><button class=p data-a=rev data-x=r14 style="font-size:1.8cqw">Buka Penjelasan</button></p>'),null,'lg')},
+()=>H('','Demi Keutuhan Republik',ul(['Pagi 18 Agustus, sebelum sidang: Hatta melobi tokoh Islam, terutama Ki Bagus Hadikusumo','Lobi singkat, sekitar 15 menit','Disepakati: tujuh kata dihapus, diganti “Ketuhanan Yang Maha Esa”','Sejalan dengan prinsip tauhid dalam Islam, sekaligus menyelamatkan persatuan'])+hl('Mengalah di sini menunjukkan jiwa besar seorang negarawan.'),im('kibagus.jpg'),'dn'),
+()=>{const s=db.read(),k=ending(s);return H('Ending Sidang Kelas',k?END[k][0]:'Rangkuman Sidang',`<p>${k?END[k][1]:'Ending tampil setelah Segmen 2 dan 3 disubmit.'}</p>${sum(s)}`+(k?hl('Diskusi: '+REF[k]):'')+nt('Bandingkan keputusan kelas dengan keputusan para tokoh 1945.'),null,'dn')},
+()=>{const r=db.read().rev||{};return H('Klik untuk membuka jawaban','Kuis Cepat','<ol>'+[['Ketua BPUPKI?','dr. Radjiman Wedyodiningrat'],['Tanggal Soekarno menawarkan lima sila?','1 Juni 1945'],['Panitia perumus Piagam Jakarta?','Panitia Sembilan']].map((x,i)=>`<li data-a=rev data-x=q${i} style="cursor:pointer">${x[0]} <b style="color:var(--m)">${r['q'+i]?x[1]:'…'}</b></li>`).join('')+'</ol>',null,'lg')},
+()=>H('','Penutup','<p class=q>“Dasar negara kita lahir dari kesediaan semua pihak untuk berkompromi.”</p>'+ul(['Dua arus pemikiran sama-sama kuat dan saling menyeimbangkan','Masing-masing melepas ego sektoral demi Indonesia yang utuh','Kompromi 1945: dari Piagam Jakarta menjadi “Ketuhanan Yang Maha Esa”']),null,'lg'),
 ()=>H('','Sumber','<div style="font-size:1.7cqw"><p>Sekretariat Negara RI. (1995). <i>Risalah Sidang BPUPKI, PPKI 28 Mei 1945 – 22 Agustus 1945</i>. Peny. Saafroedin Bahar, Ananda B. Kusuma, Nannie Hudawati. Jakarta.</p><p style="margin-top:1.5cqw">Kusuma, A.B. (2004). <i>Lahirnya Undang-Undang Dasar 1945</i>. Jakarta: Badan Penerbit FH UI.</p></div>')];
 /* ===== Siswa ===== */
 const opB=(n,k)=>`<button data-a=vote data-x=${k}><b>${k} · ${Q[n][k][0]}</b><span>${Q[n][k][1]}</span></button>`;
 const stu=(s,n,u)=>{const t=st(s,n),o=vt(s,n)[u];
  if(t==0)return'<p>Menunggu guru membuka segmen ini.</p>';
- if(t==1)return o?`<p>Suara terkirim: <b>${o.v}</b>. Menunggu guru menampilkan hasil.</p>`:`<p class=dc>${DC}</p><div class=ch>${opB(n,'A')}${opB(n,'B')}</div>`;
+ if(t==1)return o?`<p>Suara terkirim: <b>${o.v}</b>. Menunggu guru menampilkan hasil.</p>`:`<div class=ch>${opB(n,'A')}${opB(n,'B')}</div>`;
  if(t==2)return bars(s,n)+'<p><b>Ada yang keberatan?</b></p>'+(!o?'<p>Kamu belum memberi suara.</p>':o.c?`<p>Suaramu diganti menjadi <b>${o.v}</b> (batas ganti 1 kali).</p>`:o.k?`<p>Kamu tetap memilih <b>${o.v}</b>.</p>`:`<p>Pilihanmu: <b>${o.v}</b>. Tetap atau ganti?</p><div class=ch><button data-a=keep>Tetap</button><button class=p data-a=chg>Ganti suara</button></div>`);
  return fin(s,n)+(n==3?endHTML(s):'')};
 const segV=(s,n,u)=>BAD?'<div class=w><h1>Kode tidak valid</h1><p>Pindai ulang QR dari guru, atau masuk lewat Login Siswa.</p></div>':
@@ -225,7 +234,7 @@ function words(el,base){let k=0,t;const w=document.createTreeWalker(el,NodeFilte
  L.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return}
   const a=document.createElement('span'),b=document.createElement('span');a.className='wd';b.className='wi';b.textContent=p;b.style.setProperty('--d',base+Math.round(k++*55));a.appendChild(b);f.appendChild(a)});n.parentNode.replaceChild(f,n)})}
 /* koreografi masuk: beri tiap elemen jeda bertingkat */
-function deco(sl){[...sl.children].forEach((col,ci)=>{let d=ci?2:0;const dl=()=>Math.min(d,9)*90;
+function deco(sl){let d=0;const dl=()=>Math.min(d,9)*90;
  const m1=(e,x=1)=>{e.classList.add('rv');e.style.setProperty('--d',dl());d+=x};
  const walk=p=>[...p.children].forEach(e=>{
   if(e.tagName=='H2'){words(e,dl());d+=2.5}
@@ -234,7 +243,10 @@ function deco(sl){[...sl.children].forEach((col,ci)=>{let d=ci?2:0;const dl=()=>
   else if(e.tagName=='TABLE')e.querySelectorAll('tr').forEach(r=>m1(r,.6))
   else if(e.tagName=='DIV'&&e.children.length&&!e.matches('.im,.opt,.bx,.rb,.sj,.ph'))walk(e)
   else m1(e)});
- walk(col)})}
+ [...sl.children].forEach((c,ci)=>{
+  if(c.classList.contains('bd')){const d0=d;[...c.children].forEach((col,j)=>{d=d0+j*.6;walk(col)})}
+  else if(sl.classList.contains('cv')){d=ci?2:0;walk(c)}
+  else walk(c)})}
 const mk=i=>{const e=mkEl('sx');e.innerHTML=SL[i]()+`<span class="nm${VS[i]?' wh':''}">${i+1} / ${N}</span>`;deco(e.firstElementChild);return e};
 /* patch DOM: elemen yang tidak berubah tidak disentuh, jadi animasi tidak mengulang dan gambar tidak berkedip */
 const cn=e=>e.className.replace(/\bpop\b/g,'').trim();
