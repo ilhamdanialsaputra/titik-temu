@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mencari Titik Temu</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--m:#7A1228;--t:#1A1A1A;--g:#d9d9d9}
+body{font:16px/1.55 Helvetica,Arial,sans-serif;color:var(--t);background:#fff}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+a{color:var(--m)}label{display:block}
+button,input,select{font:inherit;color:var(--t);background:#fff;border:1px solid var(--t);border-radius:0;padding:.65em 1.1em;cursor:pointer}
+button.p{background:var(--m);border-color:var(--m);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+input{cursor:text;width:100%;margin:.4em 0 1em}
+.w{display:block;max-width:520px;margin:0 auto;padding:56px 24px}
+.w h1{font-size:34px;line-height:1.2;margin:8px 0 12px}
+.k{font:600 .75em Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+.ru{display:block;width:48px;border-top:2px solid var(--m);margin:14px 0}
+.hm{display:flex;flex-direction:column;gap:12px;margin:32px 0}
+.hm button{text-align:left;padding:1em 1.2em}
+.ch{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.ch button{text-align:left}.ch span{display:block;font-size:.9em;opacity:.8}
+.dc{font-size:.85em;font-style:italic;opacity:.85;margin:14px 0}
+.err{color:var(--m);margin:8px 0}
+.rb{margin:10px 0;display:grid;grid-template-columns:1fr auto;gap:2px 12px}
+.rb .bar{grid-column:1/3;height:8px;background:var(--m)}
+.sj{border-top:1px solid currentColor;margin-top:18px;padding-top:6px}
+.sj p{margin:8px 0}
+.tb{width:100%;border-collapse:collapse;font-size:.9em;margin:8px 0}
+.tb td{border-top:1px solid var(--g);padding:6px 8px 6px 0;vertical-align:top}
+.ph{border:1px dashed currentColor;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:.8em;opacity:.7;aspect-ratio:4/3;word-break:break-all}
+.pv{display:flex;align-items:center;justify-content:center;min-height:100vh}
+.st{width:min(100vw,177.78vh);aspect-ratio:16/9;container-type:inline-size;position:relative;border:1px solid var(--g);overflow:hidden}
+.sl{position:absolute;inset:0;padding:6cqw 8cqw;display:flex;flex-direction:column;justify-content:center;font-size:2.1cqw;line-height:1.5}
+.sl.c2{flex-direction:row;align-items:center;gap:5cqw}
+.sl.c2>div:first-child{flex:1.5}.sl.c2>div:last-child{flex:1}
+.sl h2{font-size:4.4cqw;line-height:1.15}
+.sl h2 small{display:block;font-size:.5em;opacity:.7}
+.sl h3{font-size:3cqw;margin-bottom:1cqw}
+.sl .k{font-size:1.3cqw}
+.sl.cv h2{font-size:6.2cqw}
+.sl ul,.sl ol{padding-left:1.4em}.sl li{margin:.6cqw 0}
+.sub{font-size:2.6cqw}
+.q{font-family:Georgia,serif;font-size:3.2cqw;line-height:1.35;margin-top:2cqw}
+.bx{border:1px solid var(--t);padding:2cqw}.cols{display:flex;gap:3cqw}.cols>div{flex:1}
+.im img{width:100%;max-height:30cqw;object-fit:contain;display:block}
+.im img.ft{width:auto;max-width:100%;max-height:36cqw;margin:0 auto;border:.3cqw solid var(--g)}
+.sl .ph{font-size:1.5cqw}
+.v{background:var(--m);color:#fff}
+.v .k{color:#fff}.v .ru{border-color:#fff}
+.v .im img{max-height:34cqw;background:#fff;padding:1cqw}
+.opt{border:1px solid #fff;padding:1.2cqw 1.6cqw;margin:1cqw 0}.opt span{display:block;font-size:1.8cqw;opacity:.9}
+.v .rb .bar{background:#fff}.v .sj{border-color:#fff}
+.big{font:7cqw Georgia,serif}
+.nz{position:absolute;top:0;bottom:0;width:6cqw;border:0;background:none;opacity:0;font-size:3cqw;padding:0;color:inherit}
+.nz:hover{opacity:.5}.nz.l{left:0}.nz.r{right:0}
+.nm{position:absolute;left:2cqw;bottom:1cqw;font-size:1.3cqw;opacity:.6}.nm.wh{color:#fff}
+.cb{position:fixed;right:8px;bottom:8px;opacity:.25;padding:.2em .6em}.cb:hover{opacity:1}
+#cp{position:fixed;right:8px;bottom:44px;width:260px;border:1px solid var(--t);background:#fff;padding:14px;font-size:14px;display:flex;flex-direction:column;gap:8px;z-index:9}
+#cp button{padding:.45em .8em}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--t);color:#fff;padding:.6em 1em;font-size:14px;z-index:30;max-width:90vw;text-align:center}
+#toast:empty{display:none}
+.off{background:var(--m);color:#fff;text-align:center;font-size:13px;padding:6px 10px}
+</style></head><body><div id="app"></div><div id="toast"></div>
+<script type="module">
+import{initializeApp}from'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
+import{getAuth,onAuthStateChanged,signInAnonymously,signInWithEmailAndPassword,signOut}from'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+import{getDatabase,ref,onValue,set,update}from'https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js';
+/* ===== KONFIGURASI FIREBASE: ganti semua nilai ISI_... dengan milikmu (Project settings > Your apps > Web app) ===== */
+const CFG={apiKey:'AIzaSyBvuChaKK78VUncD3fO1dJl-YwSIaUWQ8w',authDomain:'titik-temu-14a52.firebaseapp.com',databaseURL:'https://titik-temu-14a52-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'titik-temu-14a52',appId:'1:496454329110:web:30fa26cc825d6de4bfa637'};
+const SETUP=Object.values(CFG).some(v=>/ISI_/.test(v));
+const KODE='XI-1945',N=19,$=s=>document.querySelector(s),app=$('#app'),
+DC='Simulasi peran anggota sidang 1945, bukan cerminan keyakinan pribadi.';
+const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
+let fa,auth,fdb;if(!SETUP){fa=initializeApp(CFG);auth=getAuth(fa);fdb=getDatabase(fa)}
+let S={},loaded=false,user=null,authReady=false,online=true,authErr='',dbErr='',tt,R,SEG,BAD,cpo=0;
+const toast=t=>{const m=$('#toast');if(!m)return;m.textContent=t;clearTimeout(tt);tt=setTimeout(()=>m.textContent='',3000)},flash=toast;
+const fail=e=>toast(/permission/i.test((e.code||'')+(e.message||''))?'Aksi ditolak oleh server.':'Gagal mengirim. Periksa koneksi.');
+/* ===== Lapisan data (Firebase Realtime Database) ===== */
+const db={read:()=>S,
+ set:(p,v)=>set(p?ref(fdb,p):ref(fdb),v??null).catch(fail),
+ upd:o=>update(ref(fdb),o).catch(fail)};
+const isT=()=>!!user&&!user.isAnonymous,okK=()=>ss.get('sp_k')=='1';
+/* ===== Data segmen ===== */
+const Q={
+1:{q:'Dasar negara Indonesia sebaiknya…',A:['Kebangsaan','Semua golongan setara di atas persatuan.'],B:['Syariat Islam','Sesuai keyakinan mayoritas penduduk.'],sj:'Sidang I belum mencapai kesepakatan final.',ds:'18 Agustus 1945: Pancasila disahkan sebagai dasar negara.'},
+2:{q:'Bagaimana rumusan kompromi?',A:['Dengan kewajiban syariat','Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya.'],B:['Tanpa kewajiban khusus','Ketuhanan tanpa kewajiban khusus bagi agama tertentu.'],sj:'A — Piagam Jakarta (22 Juni 1945).',ds:'22 Juni 1945: rumusan A dimuat dalam Piagam Jakarta.'},
+3:{q:'Tujuh kata sebaiknya…',pre:'Berangkat dari sejarah asli (Piagam Jakarta), apa pun hasil kelas.',A:['Dipertahankan','Tujuh kata tetap ada dalam rumusan.'],B:['Diganti','Diganti dengan “Ketuhanan Yang Maha Esa”.'],sj:'B — diganti “Ketuhanan Yang Maha Esa”.',ds:'18 Agustus 1945: PPKI mengesahkan “Ketuhanan Yang Maha Esa”.'}};
+const END={
+AB:['Jejak Sejarah','Kelas menempuh jalan yang sama dengan 1945: rumusan Piagam Jakarta disepakati lebih dulu, lalu tujuh kata diganti demi keutuhan Republik.'],
+AA:['Piagam Jakarta Bertahan','Tujuh kata dipertahankan. Diskusikan: bagaimana kelas menjawab keberatan dari Indonesia Timur?'],
+B:['Jalan Lain','Kelas memilih rumusan tanpa tujuh kata sejak awal. Diskusikan: apa yang berbeda dari jalan 1945?']};
+/* ===== Logika ===== */
+const st=(s,n)=>s.seg?.[n]?.st|0,vt=(s,n)=>s.votes?.[n]||{},ok='ok';
+const cnt=(s,n)=>{let A=0,B=0;const v=vt(s,n);for(const u in v)v[u].v=='A'?A++:B++;return{A,B,t:A+B}};
+const pc=(c,k)=>c.t?Math.round(c[k]*100/c.t):0;
+function vote(n,u,v){if(!u)return 'x';const s=db.read(),t=st(s,n),o=vt(s,n)[u];
+ if(v!='A'&&v!='B')return 'x';
+ if(t==1&&!o)return db.set(`votes/${n}/${u}`,{v,c:0}),ok;
+ if(t==2&&o&&!o.c&&!o.k&&o.v!=v)return db.set(`votes/${n}/${u}`,{v,c:1}),ok;
+ return 'ditolak'}
+function keep(n,u){if(!u)return 'x';const s=db.read(),o=vt(s,n)[u];if(st(s,n)==2&&o&&!o.c&&!o.k)return db.set(`votes/${n}/${u}`,{...o,k:1}),ok;return 'ditolak'}
+function go(n){const t=st(db.read(),n);if(t>1)return 'x';db.set(`seg/${n}/st`,t+1);return ok}
+function submit(n,tb){const s=db.read(),c=cnt(s,n);if(st(s,n)!=2)return 'x';const tie=c.A==c.B;if(tie&&tb!='A'&&tb!='B')return 'seri';
+ const f=tie?tb:c.A>c.B?'A':'B',o={[`seg/${n}/fin`]:f,[`seg/${n}/st`]:3};if(tie)o[`seg/${n}/tb`]=1;db.upd(o);return ok}
+const ending=s=>st(s,2)==3&&st(s,3)==3?(s.seg[2].fin=='B'?'B':'A'+s.seg[3].fin):null;
+const VS={5:1,7:2,12:3};
+const canNext=(s,i)=>!VS[i]||st(s,VS[i])==3;
+const step=(s,i,d,f)=>d>0&&!f&&!canNext(s,i)?i:Math.max(0,Math.min(N-1,i+d));
+const base=()=>location.href.split('#')[0].split('?')[0];
+const parse=q=>{const p=new URLSearchParams(q),n=+p.get('seg');return n>=1&&n<=3?{seg:n,ok:p.get('kode')==KODE}:null};
+/* ===== Tampilan bersama ===== */
+function ph(e){e.parentNode.innerHTML=`<div class=ph>${e.dataset.t||e.getAttribute('src')}</div>`}
+window.ph=ph;
+const bars=(s,n)=>{const c=cnt(s,n);return['A','B'].map(k=>`<div class=rb><span>${k} · ${Q[n][k][0]}</span><b>${c[k]} · ${pc(c,k)}%</b><div class=bar style="width:${pc(c,k)}%"></div></div>`).join('')};
+const fin=(s,n)=>{const g=s.seg[n],c=cnt(s,n);return`<div class=sj><p><b>Hasil final kelas:</b> ${g.fin} · ${Q[n][g.fin][0]} (A ${c.A} · B ${c.B})${g.tb?', seri, diputuskan Ketua Sidang':''}</p><p><b>Keputusan sejarah:</b> ${Q[n].sj}</p><p><b>Disahkan:</b> ${Q[n].ds}</p></div>`};
+const sum=s=>`<table class=tb>${[1,2,3].map(n=>{const d=st(s,n)==3,g=s.seg?.[n];return`<tr><td>Segmen ${n}</td><td>${d?`Kelas: ${g.fin} (${Q[n][g.fin][0]})`:'—'}</td><td>${d?'Sejarah: '+Q[n].sj:'—'}</td></tr>`}).join('')}</table>`;
+const endHTML=s=>{const k=ending(s);return`<div class=sj><h3>${k?END[k][0]:'Rangkuman Sidang'}</h3><p>${k?END[k][1]:'Ending tampil setelah Segmen 2 dan 3 disubmit.'}</p>${sum(s)}</div>`};
+/* ===== Slide ===== */
+const H=(k,t,b,x,c)=>`<div class="sl${x?' c2':''} ${c||''}"><div>${k?`<p class=k>${k}</p>`:''}<h2>${t}</h2><i class=ru></i>${b}</div>${x?`<div>${x}</div>`:''}</div>`;
+const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const im=f=>`<div class=im><img src="img/${f}"${f.endsWith(".jpg")?" class=ft":""} alt="" onerror="ph(this)"></div>`;
+const V=n=>{const s=db.read(),t=st(s,n),c=cnt(s,n),lk=base()+`?seg=${n}&kode=${KODE}`;
+ const o=k=>`<div class=opt><b>${k} · ${Q[n][k][0]}</b><span>${Q[n][k][1]}</span></div>`;
+ const r=t<2?`<div class=im><img src="qr/seg${n}.png" data-t="${lk}" onerror="ph(this)"></div><p style="margin-top:1.5cqw">${t?`<span class=big>${c.t}</span> suara masuk`:'Menunggu guru membuka voting.'}</p>`:t==2?bars(s,n)+'<p class=q>Ada yang keberatan?</p>':fin(s,n);
+ return`<div class="sl v c2"><div><p class=k>Voting Segmen ${n}</p><h2>${Q[n].q}</h2><i class=ru></i>${Q[n].pre?`<p>${Q[n].pre}</p>`:''}${o('A')}${o('B')}<p style="font-size:1.6cqw;font-style:italic;opacity:.85">${DC}</p></div><div>${r}</div></div>`};
+const SL=[
+()=>H('Sejarah Indonesia · Kelas XI','Mencari Titik Temu','<p class=sub>Perdebatan Dasar Negara dalam Sidang BPUPKI &amp; PPKI</p><p style="margin-top:3cqw">Ilham Danial Saputra</p>',im('gedung.svg'),'cv'),
+()=>H('','Bayangkan Kamu di Ruangan Itu',ul(['Negara baru akan berdiri','Penduduk beragam, ada kelompok mayoritas','Aturan dasar apa yang paling adil?']),im('timbangan.svg')),
+()=>H('','BPUPKI <small>Dokuritsu Junbi Cosakai</small>',ul(['Dibentuk pemerintah pendudukan Jepang','Ketua: dr. Radjiman Wedyodiningrat','Sidang I, 29 Mei – 1 Juni 1945: dasar negara','Sidang II, 10–17 Juli 1945: UUD dan wilayah']),im('radjiman.jpg')),
+()=>H('','Dua Arus Pemikiran','<div class=cols><div class=bx><h3>Kebangsaan</h3><p>Negara untuk semua, fondasi persatuan.</p></div><div class=bx><h3>Islam</h3><p>Mayoritas Muslim, dasar berlandaskan syariat.</p></div></div>'),
+()=>H('','1 Juni 1945: Jalan Tengah','<ol><li>Kebangsaan</li><li>Internasionalisme</li><li>Mufakat/Demokrasi</li><li>Kesejahteraan Sosial</li><li>Ketuhanan</li></ol><p class=q>“Semua buat semua”</p>',im('soekarno.jpg')),
+()=>V(1),
+()=>{const d=st(db.read(),2)==3;return H('','22 Juni 1945: Piagam Jakarta',ul(['Panitia Sembilan, ketua Ir. Soekarno'])+(d?'<p class=q>“Ketuhanan, dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya.”</p>':'<p class=dc style="font-size:1.8cqw">Rumusan sila pertama dibuka setelah Segmen 2 disubmit.</p>'))},
+()=>V(2),
+()=>H('','Piagam Jakarta','<p class=q>“Ketuhanan, dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya.”</p>',im('naskah.svg')),
+()=>H('','Agustus 1945',ul(['7 Agustus: PPKI menggantikan BPUPKI','17 Agustus: Proklamasi']),im('proklamasi.jpg')),
+()=>H('','Sidang PPKI 18 Agustus',ul(['Mengesahkan UUD 1945','Soekarno Presiden, Hatta Wakil Presiden'])),
+()=>H('','Kabar dari Indonesia Timur',ul(['Sore 17 Agustus: utusan perwira Angkatan Laut Jepang menemui Hatta','Ada keberatan serius atas tujuh kata']),im('hatta.jpg')),
+()=>V(3),
+()=>H('Diskusi lisan','Mengapa Tujuh Kata Dihapus?',db.read().rev?.r14?'<p class=q data-a=rev data-x=r14 style="cursor:pointer">Wakil Indonesia Timur merasa menjadi warga kelas dua dan memilih berada di luar Republik.</p>':'<p><button class=p data-a=rev data-x=r14 style="font-size:1.8cqw">Buka Penjelasan</button></p>'),
+()=>H('','Demi Keutuhan Republik',ul(['Hatta berunding dengan tokoh Islam, antara lain Ki Bagus Hadikusumo','Diganti: “Ketuhanan Yang Maha Esa”']),im('kibagus.jpg')),
+()=>{const s=db.read(),k=ending(s);return H('Ending Sidang Kelas',k?END[k][0]:'Rangkuman Sidang',`<p>${k?END[k][1]:'Ending tampil setelah Segmen 2 dan 3 disubmit.'}</p>${sum(s)}`)},
+()=>{const r=db.read().rev||{};return H('Klik untuk membuka jawaban','Kuis Cepat','<ol>'+[['Ketua BPUPKI?','dr. Radjiman Wedyodiningrat'],['Tanggal Soekarno menawarkan lima sila?','1 Juni 1945'],['Panitia perumus Piagam Jakarta?','Panitia Sembilan']].map((x,i)=>`<li data-a=rev data-x=q${i} style="cursor:pointer">${x[0]} <b style="color:var(--m)">${r['q'+i]?x[1]:'…'}</b></li>`).join('')+'</ol>')},
+()=>H('','Penutup','<p class=q>“Dasar negara kita tidak lahir dari kemenangan satu golongan, melainkan dari kedewasaan untuk berkompromi.”</p>'),
+()=>H('','Sumber','<div style="font-size:1.7cqw"><p>Sekretariat Negara RI. (1995). <i>Risalah Sidang BPUPKI, PPKI 28 Mei 1945 – 22 Agustus 1945</i>. Peny. Saafroedin Bahar, Ananda B. Kusuma, Nannie Hudawati. Jakarta.</p><p style="margin-top:1.5cqw">Kusuma, A.B. (2004). <i>Lahirnya Undang-Undang Dasar 1945</i>. Jakarta: Badan Penerbit FH UI.</p></div>')];
+/* ===== Siswa ===== */
+const opB=(n,k)=>`<button data-a=vote data-x=${k}><b>${k} · ${Q[n][k][0]}</b><span>${Q[n][k][1]}</span></button>`;
+const stu=(s,n,u)=>{const t=st(s,n),o=vt(s,n)[u];
+ if(t==0)return'<p>Menunggu guru membuka segmen ini.</p>';
+ if(t==1)return o?`<p>Suara terkirim: <b>${o.v}</b>. Menunggu guru menampilkan hasil.</p>`:`<p class=dc>${DC}</p><div class=ch>${opB(n,'A')}${opB(n,'B')}</div>`;
+ if(t==2)return bars(s,n)+'<p><b>Ada yang keberatan?</b></p>'+(!o?'<p>Kamu belum memberi suara.</p>':o.c?`<p>Suaramu diganti menjadi <b>${o.v}</b> (batas ganti 1 kali).</p>`:o.k?`<p>Kamu tetap memilih <b>${o.v}</b>.</p>`:`<p>Pilihanmu: <b>${o.v}</b>. Tetap atau ganti?</p><div class=ch><button data-a=keep>Tetap</button><button class=p data-a=chg>Ganti suara</button></div>`);
+ return fin(s,n)+(n==3?endHTML(s):'')};
+const segV=(s,n,u)=>BAD?'<div class=w><h1>Kode tidak valid</h1><p>Pindai ulang QR dari guru, atau masuk lewat Login Siswa.</p></div>':
+ `${online?'':'<div class=off>Koneksi terputus. Menyambung ulang…</div>'}<div class=w><p class=k>Segmen ${n} · Anonim</p><h1 style="font-size:26px;margin:8px 0">${Q[n].q}</h1><i class=ru></i>${Q[n].pre?`<p class=dc>${Q[n].pre}</p>`:''}${stu(s,n,u)}${parse(location.search)?'':'<p style="margin-top:28px"><button data-a=to data-x=#siswa>← Daftar segmen</button></p>'}</div>`;
+/* ===== Guru ===== */
+const ctl=(s,i)=>{const n=VS[i],t=n?st(s,n):0,c=n?cnt(s,n):0;
+ return`<div id=cp><b>Slide ${i+1}/${N}</b><span>${online?'Terhubung':'Terputus, menunggu koneksi'}</span>${n?`<span>Segmen ${n} · tahap ${t}/3</span><button class=p data-a=go ${t?'disabled':''}>1. Buka voting</button><button class=p data-a=go ${t!=1?'disabled':''}>2. Tampilkan hasil</button>${t==2&&c.A==c.B?'<span>Seri. Ketua Sidang memilih:</span><button data-a=sub data-x=A>Submit: A</button><button data-a=sub data-x=B>Submit: B</button>':`<button class=p data-a=sub ${t!=2?'disabled':''}>3. Submit</button>`}${t<3?'<button data-a=skip>Lewati</button>':''}`:''}<button data-a=fs>Layar penuh</button><button data-a=reset>Reset Sidang</button><button data-a=out>Keluar</button></div>`};
+const pres=s=>{const i=Math.min(s.slide|0,N-1);
+ return`<div class=pv><div class=st>${SL[i]()}<button class="nz l" data-a=nav data-x=-1>‹</button><button class="nz r" data-a=nav data-x=1>›</button><span class="nm${VS[i]?' wh':''}">${i+1} / ${N}</span></div></div><button class=cb data-a=cp>⋯</button>${cpo?ctl(s,i):''}`};
+/* ===== Status koneksi, login, dan galat ===== */
+const msgAuth=c=>({'auth/invalid-credential':'Surel atau kata sandi salah.','auth/wrong-password':'Surel atau kata sandi salah.','auth/user-not-found':'Surel atau kata sandi salah.','auth/invalid-email':'Format surel tidak valid.','auth/too-many-requests':'Terlalu banyak percobaan. Tunggu sebentar.','auth/network-request-failed':'Tidak ada koneksi internet.','auth/operation-not-allowed':'Login Email/Password belum diaktifkan di Firebase.'})[c]||'Gagal masuk ('+c+').';
+const loadV=()=>{const e=authErr?(/operation-not-allowed|admin-restricted/.test(authErr)?'Login Anonymous belum diaktifkan di Firebase.':/unauthorized-domain/.test(authErr)?'Domain ini belum ada di Authorized domains Firebase.':'Gagal menghubungkan ('+authErr+').'):dbErr?(/permission/i.test(dbErr)?'Akses database ditolak. Periksa Rules Firebase.':'Gagal membaca database ('+dbErr+').'):'';
+ return`<div class=w><p class=k>Mohon tunggu</p><h1>${e?'Tidak bisa terhubung':'Menghubungkan…'}</h1><i class=ru></i>${e?`<p class=err>${e}</p><p><button class=p onclick="location.reload()">Muat ulang</button></p>`:'<p>Sedang menyambung ke server.</p>'}</div>`};
+const setupV=()=>'<div class=w><p class=k>Pengaturan</p><h1>Firebase belum diisi</h1><i class=ru></i><p>Buka <b>index.html</b>, cari <b>const CFG</b>, lalu ganti semua nilai yang diawali <b>ISI_</b> dengan konfigurasi dari Firebase Console.</p></div>';
+let anonP=0;
+function anon(){if(SETUP||!authReady||user||anonP)return;anonP=1;signInAnonymously(auth).catch(e=>{authErr=e.code||'error';render()}).finally(()=>anonP=0)}
+/* ===== Aksi & routing ===== */
+const A={to:x=>location.hash=x,
+nav:d=>{const s=db.read(),i=s.slide|0,j=step(s,i,+d);if(j==i&&d>0&&i<N-1)flash('Submit segmen ini dulu, atau tekan “Lewati”.');else db.set('slide',j)},
+skip:()=>db.set('slide',Math.min(N-1,(db.read().slide|0)+1)),
+go:()=>{const n=VS[db.read().slide|0];n&&go(n)},
+sub:x=>{const n=VS[db.read().slide|0];n&&submit(n,x)=='seri'&&flash('Seri: pilih A atau B.')},
+cp:()=>{cpo=!cpo;render()},
+fs:()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen(),
+reset:()=>confirm('Reset seluruh sidang? Semua suara dan tahap dihapus.')&&db.set('',null),
+out:()=>{signOut(auth).catch(()=>{});location.hash='';route()},
+vote:x=>vote(SEG,user?.uid,x),keep:()=>keep(SEG,user?.uid),
+chg:()=>{const o=vt(db.read(),SEG)[user?.uid];o&&vote(SEG,user.uid,o.v=='A'?'B':'A')},
+rev:x=>db.set('rev/'+x,db.read().rev?.[x]?null:1)};
+const F={
+gl:async v=>{const b=$('#lb'),er=$('#er');b.disabled=true;er.textContent='';try{await signInWithEmailAndPassword(auth,v.e.trim(),v.p);location.hash='#guru'}catch(e){er.textContent=msgAuth(e.code);b.disabled=false}},
+sl:v=>{if(v.k.trim().toUpperCase()==KODE){ss.set('sp_k','1');route()}else $('#er').textContent='Kode tidak valid.'}};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]');a&&A[a.dataset.a]&&A[a.dataset.a](a.dataset.x)});
+document.addEventListener('submit',e=>{e.preventDefault();F[e.target.dataset.f](Object.fromEntries(new FormData(e.target)))});
+addEventListener('keydown',e=>{if(R!='pres'||/INPUT|SELECT/.test(e.target.tagName))return;const k=e.key;
+ if(k=='ArrowRight'||k=='PageDown')A.nav(1);else if(k=='ArrowLeft'||k=='PageUp')A.nav(-1);else if(k=='f')A.fs();else if(k=='c')A.cp();else return;e.preventDefault()});
+let tx;addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+addEventListener('touchend',e=>{if(R=='pres'&&tx!=null){const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)A.nav(d<0?1:-1)}tx=null});
+function route(){const q=parse(location.search),h=location.hash,m=h.match(/^#s\/([123])$/);
+ SEG=q?q.seg:m?+m[1]:0;BAD=!!q&&!q.ok;
+ R=q?'seg':h=='#guru'?(isT()?'pres':'glogin'):h=='#siswa'||(m&&!okK())?'slogin':m?'seg':'home';
+ if((R=='seg'&&!BAD)||(R=='slogin'&&okK()))anon();
+ render()}
+function render(){
+ if(SETUP){app.innerHTML=setupV();return}
+ const s=db.read(),nd=(R=='seg'&&!BAD)||R=='pres'||(R=='slogin'&&okK());let h;
+ if(!authReady||(nd&&(!user||!loaded)))h=loadV();
+ else if(R=='home')h='<div class=w><p class=k>Sejarah Indonesia · Kelas XI</p><h1>Mencari Titik Temu</h1><p>Perdebatan Dasar Negara dalam Sidang BPUPKI &amp; PPKI</p><i class=ru></i><div class=hm><button class=p data-a=to data-x=#guru>Login Guru</button><button data-a=to data-x=#siswa>Login Siswa</button></div></div>';
+ else if(R=='glogin')h='<form class=w data-f=gl><p class=k>Guru</p><h1>Login Guru</h1><label>Surel<input name=e type=email autocomplete=username required></label><label>Kata sandi<input name=p type=password autocomplete=current-password required></label><p class=err id=er></p><button class=p id=lb>Masuk</button> <button type=button data-a=to data-x=#>Kembali</button></form>';
+ else if(R=='slogin')h=okK()?`${online?'':'<div class=off>Koneksi terputus. Menyambung ulang…</div>'}<div class=w><p class=k>Siswa</p><h1>Pilih Segmen</h1><i class=ru></i><div class=ch>${[1,2,3].map(n=>`<button data-a=to data-x=#s/${n}><b>Segmen ${n}</b><span>${['Menunggu guru','Voting dibuka','Hasil ditampilkan','Selesai'][st(s,n)]}</span></button>`).join('')}</div></div>`:'<form class=w data-f=sl><p class=k>Siswa</p><h1>Login Siswa</h1><label>Kode dari guru<input name=k autocomplete=off></label><p class=err id=er></p><button class=p>Masuk</button> <button type=button data-a=to data-x=#>Kembali</button><p class=dc>Gunakan satu HP dan satu browser sepanjang sesi.</p></form>';
+ else if(R=='seg')h=segV(s,SEG,user?.uid);
+ else h=pres(s);
+ app.innerHTML=h}
+/* ===== Mulai ===== */
+if(!SETUP){
+ onValue(ref(fdb,'.info/connected'),x=>{online=x.val()===true;if(loaded&&(R=='pres'||R=='seg'||R=='slogin'))render()});
+ let off=null;
+ onAuthStateChanged(auth,u=>{user=u;authReady=true;authErr='';off&&off();off=null;S={};loaded=false;dbErr='';
+  if(u)off=onValue(ref(fdb),x=>{S=x.val()||{};loaded=true;dbErr='';render()},e=>{loaded=false;dbErr=e.code||e.message||'error';render()});
+  route()});
+}
+addEventListener('hashchange',route);route();
+</script></body></html>
