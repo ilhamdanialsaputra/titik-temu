@@ -104,6 +104,8 @@ body.shut #dock{transform:translate(-50%,calc(100% + 26px))!important;visibility
 #dock button{padding:.5em .85em;font-size:14px;white-space:nowrap}
 #dock button:hover:not(:disabled){background:#eee}
 #dock button.p:hover:not(:disabled){background:#5e0d1f}
+#dock button.dx{position:absolute;top:-13px;right:-13px;width:28px;height:28px;padding:0;border-radius:50%;background:var(--t);color:#fff;border-color:var(--t);font-size:18px;line-height:1}
+#dock button.dx:hover:not(:disabled){background:var(--m)}
 #dock .dn{min-width:5em;text-align:center}
 #dock .dsep{width:1px;height:22px;background:var(--g)}
 #dock .dt{width:9px;height:9px;border-radius:50%;background:#2a9d4a;display:inline-block}
@@ -302,7 +304,7 @@ async function lock(){try{if(R=='pres'&&!document.hidden&&navigator.wakeLock&&!w
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)lock()});
 /* ===== Panggung & panel guru ===== */
 const dockH=(s,i)=>{const n=VS[i],t=n?st(s,n):0,c=n?cnt(s,n):{A:0,B:0,t:0},tie=t==2&&c.A==c.B;
- return`<div class=dr><span class="dt${online?'':' x'}"></span><span>${online?'Terhubung':'Terputus'}</span><i class=dsep></i><button data-a=nav data-x=-1 title="Sebelumnya">‹</button><b class=dn>${i+1} / ${N}</b><button data-a=nav data-x=1 title="Berikutnya">›</button><i class=dsep></i>${n?`<span class=dv>Segmen ${n} · <b>${c.t}</b> suara</span><button class=p data-a=go ${t?'disabled':''}>1 Buka voting</button><button class=p data-a=go ${t!=1?'disabled':''}>2 Tampilkan hasil</button>${tie?'<span>Seri, Ketua Sidang memilih:</span><button class=p data-a=sub data-x=A>3 Submit A</button><button class=p data-a=sub data-x=B>3 Submit B</button>':`<button class=p data-a=sub ${t!=2?'disabled':''}>3 Submit</button>`}${t<3?'<button data-a=skip>Lewati</button>':''}<i class=dsep></i>`:''}<button data-a=fs>Layar penuh</button><button data-a=anim>Animasi: ${ML[PV.mode]}</button><button data-a=blank>Layar hitam</button><button data-a=reset>Reset</button><button data-a=out>Keluar</button></div>`};
+ return`<button class=dx data-a=close title="Tutup panel">×</button><div class=dr><span class="dt${online?'':' x'}"></span><span>${online?'Terhubung':'Terputus'}</span><i class=dsep></i><button data-a=nav data-x=-1 title="Sebelumnya">‹</button><b class=dn>${i+1} / ${N}</b><button data-a=nav data-x=1 title="Berikutnya">›</button><i class=dsep></i>${n?`<span class=dv>Segmen ${n} · <b>${c.t}</b> suara</span><button class=p data-a=go ${t?'disabled':''}>1 Buka voting</button><button class=p data-a=go ${t!=1?'disabled':''}>2 Tampilkan hasil</button>${tie?'<span>Seri, Ketua Sidang memilih:</span><button class=p data-a=sub data-x=A>3 Submit A</button><button class=p data-a=sub data-x=B>3 Submit B</button>':`<button class=p data-a=sub ${t!=2?'disabled':''}>3 Submit</button>`}${t<3?'<button data-a=skip>Lewati</button>':''}<i class=dsep></i>`:''}<button data-a=fs>Layar penuh</button><button data-a=anim>Animasi: ${ML[PV.mode]}</button><button data-a=blank>Layar hitam</button><button data-a=reset>Reset</button><button data-a=out>Keluar</button></div>`};
 function pvBuild(i){
  if(!PRE.length)['gedung.svg','timbangan.svg','radjiman.jpg','soekarno.jpg','naskah.svg','proklamasi.jpg','hatta.jpg','kibagus.jpg'].map(f=>'img/'+f).concat([1,2,3].map(n=>`qr/seg${n}.png`)).forEach(u=>{const m=new Image();m.src=u;PRE.push(m)});
  app.innerHTML='<div class=pv id=pv><div class=st id=st><div class=pg id=pg></div><button class="nz l" data-a=nav data-x=-1>‹</button><button class="nz r" data-a=nav data-x=1>›</button></div></div><div id=bk data-a=blank></div><button class=cb id=cb data-a=cp title="Panel guru (C)">⋯</button><div id=dock></div>';
@@ -338,6 +340,7 @@ go:()=>{const n=VS[db.read().slide|0];n&&go(n)},
 sub:x=>{const n=VS[db.read().slide|0];n&&submit(n,x)=='seri'&&flash('Seri: pilih A atau B.')},
 cp:()=>{cpo=!cpo;document.body.classList.remove('shut');render()},
 fs:()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{})},
+close:()=>{},
 anim:()=>setMode(PV.mode=='full'?'lite':PV.mode=='lite'?'off':'full'),
 blank:()=>document.body.classList.toggle('blank'),
 reset:()=>confirm('Reset seluruh sidang? Semua suara dan tahap dihapus.')&&db.set('',null),
